@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarketRadar — аналитика маркетплейсов</title>
+<style>
+:root{--bg:#090d16;--panel:#111827;--panel2:#151f30;--line:#253247;--muted:#91a0b7;--text:#edf3ff;--violet:#8b7cff;--cyan:#4dd7c8;--green:#42d392;--red:#ff6b7b;--amber:#f5bd5c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#20234c 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--violet);color:white;font-weight:650}button:hover{filter:brightness(1.1)}button.secondary{background:#202c40;color:#dce7f8;border:1px solid var(--line)}button.danger{background:#482431;color:#ffb5bd;border:1px solid #673141}
+.shell{display:grid;grid-template-columns:244px 1fr;min-height:100vh}.sidebar{background:#0b111d;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:11px;padding:0 9px;font-size:19px;font-weight:800;letter-spacing:-.5px}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#9b8cff,#4dd7c8);display:grid;place-items:center;color:#0a1020;font-weight:900}.brand span{color:#a99cff}.navlabel{color:#66758d;font-size:10px;font-weight:800;letter-spacing:1.4px;padding:0 12px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#9eacc2;text-align:left;font-weight:550;padding:11px 12px}.nav button.active,.nav button:hover{background:#1b2440;color:#fff}.nav .ico{display:inline-block;width:25px;color:#a99cff}.sidebottom{margin-top:auto;color:#77869c;font-size:12px;padding:10px}
+main{padding:30px clamp(18px,4vw,54px);max-width:1600px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.top h1{font-size:clamp(24px,3vw,34px);margin:5px 0 0;letter-spacing:-1px}.topright{display:flex;align-items:center;gap:10px}.avatar{width:37px;height:37px;border-radius:50%;background:#293653;display:grid;place-items:center;font-weight:800}.select,.field{background:#0e1725;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px 12px;outline:none;min-width:0}.select:focus,.field:focus{border-color:var(--violet)}
+.page{display:none}.page.active{display:block}.grid{display:grid;gap:15px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.card{background:linear-gradient(145deg,rgba(20,30,47,.97),rgba(15,23,36,.97));border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 10px 30px #00000014}.kpihead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.kpiicon{width:30px;height:30px;border-radius:9px;background:#282c50;color:#b8adff;display:grid;place-items:center}.value{font-size:27px;font-weight:780;letter-spacing:-.8px;margin:12px 0 4px}.sub{color:var(--muted);font-size:11px}.positive{color:var(--green)}.negative{color:var(--red)}.middle{grid-template-columns:1.6fr 1fr;margin-bottom:17px}.cardtitle{font-size:15px;font-weight:750;margin:0}.carddesc{font-size:11px;color:var(--muted);margin-top:3px}.chartwrap{height:220px;margin-top:18px;position:relative}.chartwrap svg{width:100%;height:100%;overflow:visible}.chartgrid{stroke:#263449;stroke-width:1;stroke-dasharray:4 5}.chartline{fill:none;stroke:#9b8cff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chartarea{fill:url(#area)}.chartlabels{display:flex;justify-content:space-between;color:#71819a;font-size:10px;margin-top:4px}.split{display:flex;align-items:center;justify-content:space-between;gap:12px}.legend{display:grid;gap:12px;margin-top:20px}.legendrow{display:flex;align-items:center;justify-content:space-between;color:#bdc9dc;font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}.bar{height:6px;background:#263348;border-radius:9px;margin-top:7px;overflow:hidden}.bar>i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8978ff,#4dd7c8)}
+.tablecard{padding:0;overflow:hidden}.tablehead{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.actions{display:flex;gap:8px;flex-wrap:wrap}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:14px 18px;border-bottom:1px solid #202c3e}th{font-size:10px;letter-spacing:.8px;color:#7f8fa8;font-weight:750;text-transform:uppercase}td{font-size:12px;color:#d7e1f1}tbody tr:hover{background:#ffffff05}.product{display:flex;align-items:center;gap:10px}.prodicon{width:34px;height:34px;border-radius:9px;background:#26334a;display:grid;place-items:center;color:#b9adff}.pill{padding:4px 8px;border-radius:20px;font-size:10px;font-weight:750}.wb{background:#472d67;color:#d9c7ff}.oz{background:#633a27;color:#ffd2ae}.profit{color:var(--green);font-weight:750}.loss{color:var(--red);font-weight:750}.empty{padding:35px;text-align:center;color:var(--muted)}
+.sectionhead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;gap:12px}.sectionhead h2{margin:3px 0;font-size:24px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.formgroup{display:grid;gap:6px}.formgroup label{font-size:11px;color:var(--muted)}.formgroup .field,.formgroup .select{width:100%}.formactions{display:flex;gap:8px;align-items:center;margin-top:17px;flex-wrap:wrap}.resultbox{margin-top:17px;padding:18px;border-radius:13px;background:#101b2a;border:1px solid #2a3b54}.resultbig{font-size:30px;font-weight:800;margin:3px 0}.notice{font-size:11px;color:var(--muted);margin-top:12px}.uploadbox{border:1px dashed #465574;border-radius:14px;padding:25px;text-align:center;background:#101827}.uploadbox input{max-width:100%;margin-top:12px}.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:17px}.guide .card{padding:16px}.guide b{display:block;margin:8px 0 4px}.guide p{color:var(--muted);font-size:12px;margin:0}.toast{position:fixed;right:22px;bottom:22px;background:#1b2c3b;border:1px solid #3c5a6c;padding:12px 17px;border-radius:12px;display:none;box-shadow:0 10px 30px #0008;z-index:5}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.middle{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.shell{grid-template-columns:1fr}.sidebar{padding:12px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px}.navlabel,.sidebottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.nav .ico{width:auto;margin-right:5px}.main{padding:20px 14px}main{padding:20px 14px}.top{align-items:flex-start}.topright .select{max-width:120px}.avatar{display:none}.kpis{gap:9px}.card{padding:14px}.value{font-size:22px}.formgrid{grid-template-columns:1fr}.guide{grid-template-columns:1fr}.tablehead{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">M</div>Market<span>Radar</span></div>
+ <div class="navlabel">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">◫</span>Обзор</button>
+  <button data-page="products"><span class="ico">▦</span>Мои товары</button>
+  <button data-page="calculator"><span class="ico">⌗</span>Калькулятор</button>
+  <button data-page="import"><span class="ico">⇧</span>Импорт отчёта</button>
+ </nav>
+ <div class="sidebottom">MVP · Локальный режим<br>Данные хранятся в этом браузере</div>
+</aside>
+<main>
+ <header class="top">
+  <div><div class="eyebrow">ПАНЕЛЬ АНАЛИТИКИ · MARKETPLACE</div><h1 id="pageTitle">Обзор бизнеса</h1></div>
+  <div class="topright"><select id="marketFilter" class="select"><option value="all">Все площадки</option><option>Wildberries</option><option>Ozon</option></select><div class="avatar">MR</div></div>
+ </header>
+ <section class="page active" id="dashboard">
+  <div class="grid kpis">
+   <div class="card"><div class="kpihead">Выручка <span class="kpiicon">↗</span></div><div class="value" id="kRevenue">—</div><div class="sub">Сумма продаж по товарам</div></div>
+   <div class="card"><div class="kpihead">Расходы <span class="kpiicon">↘</span></div><div class="value" id="kCosts">—</div><div class="sub">Себестоимость, комиссии, логистика и реклама</div></div>
+   <div class="card"><div class="kpihead">Расчётная прибыль <span class="kpiicon">₽</span></div><div class="value" id="kProfit">—</div><div class="sub" id="kMargin">Маржинальность —</div></div>
+   <div class="card"><div class="kpihead">Товаров в учёте <span class="kpiicon">▦</span></div><div class="value" id="kCount">—</div><div class="sub">Позиций в вашей таблице</div></div>
+  </div>
+  <div class="grid middle">
+   <div class="card"><div class="split"><div><h3 class="cardtitle">Финансовый результат</h3><div class="carddesc">Расчётная прибыль по текущему списку товаров</div></div><span class="pill wb">LIVE DATA</span></div><div class="chartwrap" id="profitChart"></div><div class="chartlabels"><span>Товары</span><span>Сравнение прибыли</span><span>Позиции</span></div></div>
+   <div class="card"><h3 class="cardtitle">Структура расходов</h3><div class="carddesc">Доля каждой статьи в общих расходах</div><div id="expenseLegend" class="legend"></div></div>
+  </div>
+  <div class="card tablecard"><div class="tablehead"><div><h3 class="cardtitle">Товары, требующие внимания</h3><div class="carddesc">Позиции с отрицательной или низкой прибылью</div></div><button class="secondary" onclick="showPage('products')">Все товары →</button></div><div class="tablewrap"><table><thead><tr><th>Товар</th><th>Площадка</th><th>Продажи</th><th>Прибыль</th><th>Маржа</th><th>Статус</th></tr></thead><tbody id="attentionRows"></tbody></table></div></div>
+  <p class="notice">Важно: это управленческий расчёт по введённым вами данным, а не отчёт маркетплейса. Налоги, возвраты, хранение и прочие удержания учитывайте отдельными расходами, если они применимы.</p>
+ </section>
+ <section class="page" id="products">
+  <div class="sectionhead"><div><div class="eyebrow">КАТАЛОГ</div><h2>Мои товары</h2><div class="carddesc">Добавляйте товары и отслеживайте расчётную экономику каждой позиции.</div></div><button onclick="showPage('calculator')">＋ Добавить товар</button></div>
+  <div class="card tablecard"><div class="tablehead"><div class="cardtitle">Список товаров</div><div class="actions"><input id="searchProducts" class="field" placeholder="Поиск товара…" style="width:180px"><button class="secondary" onclick="exportCSV()">Экспорт CSV</button></div></div><div class="tablewrap"><table><thead><tr><th>Товар / SKU</th><th>Площадка</th><th>Цена</th><th>Продано</th><th>Выручка</th><th>Расходы</th><th>Прибыль</th><th></th></tr></thead><tbody id="productRows"></tbody></table></div></div>
+ </section>
+ <section class="page" id="calculator">
+  <div class="sectionhead"><div><div class="eyebrow">ЮНИТ-ЭКОНОМИКА</div><h2>Калькулятор прибыли</h2><div class="carddesc">Рассчитайте прибыль с товара до добавления в каталог.</div></div></div>
+  <div class="card">
+   <div class="formgrid">
+    <div class="formgroup"><label>Название товара</label><input class="field" id="fName" placeholder="Например, Органайзер"></div>
+    <div class="formgroup"><label>Артикул / SKU</label><input class="field" id="fSku" placeholder="MR-001"></div>
+    <div class="formgroup"><label>Маркетплейс</label><select class="select" id="fMarket"><option>Wildberries</option><option>Ozon</option></select></div>
+    <div class="formgroup"><label>Цена продажи, ₽</label><input class="field" id="fPrice" type="number" min="0" step=".01" value="1990"></div>
+    <div class="formgroup"><label>Продано, шт.</label><input class="field" id="fQty" type="number" min="0" step="1" value="30"></div>
+    <div class="formgroup"><label>Себестоимость за шт., ₽</label><input class="field" id="fCost" type="number" min="0" step=".01" value="650"></div>
+    <div class="formgroup"><label>Комиссия площадки, %</label><input class="field" id="fCommission" type="number" min="0" max="100" step=".1" value="15"></div>
+    <div class="formgroup"><label>Логистика за шт., ₽</label><input class="field" id="fLogistics" type="number" min="0" step=".01" value="90"></div>
+    <div class="formgroup"><label>Реклама всего, ₽</label><input class="field" id="fAds" type="number" min="0" step=".01" value="2500"></div>
+    <div class="formgroup"><label>Прочие расходы всего, ₽</label><input class="field" id="fOther" type="number" min="0" step=".01" value="0"></div>
+   </div>
+   <div class="formactions"><button onclick="calculate()">Рассчитать прибыль</button><button class="secondary" onclick="saveProduct()">Сохранить товар в каталог</button><button class="secondary" onclick="resetForm()">Очистить</button></div>
+   <div class="resultbox" id="calcResult"><div class="carddesc">РЕЗУЛЬТАТ РАСЧЁТА</div><div class="resultbig">—</div><div class="sub">Заполните поля и нажмите «Рассчитать прибыль».</div></div>
+   <div class="notice">Формула: выручка − себестоимость − комиссия − логистика − реклама − прочие расходы. Учитывайте, что тарифы, удержания и правила расчёта у площадок могут меняться. Вводите фактические значения из актуальных отчётов.</div>
+  </div>
+ </section>
+ <section class="page" id="import">
+  <div class="sectionhead"><div><div class="eyebrow">ЗАГРУЗКА ДАННЫХ</div><h2>Импорт отчёта</h2><div class="carddesc">Загрузите CSV-файл с товарами, чтобы добавить строки в каталог.</div></div></div>
+  <div class="card">
+   <div class="uploadbox"><div style="font-size:28px">⇧</div><b>Импортировать CSV</b><div class="carddesc">Поддерживаются разделители запятая или точка с запятой. Кодировка UTF-8.</div><input id="csvFile" type="file" accept=".csv,text/csv"></div>
+   <div class="guide">
+    <div class="card"><div class="eyebrow">01 · ПОЛЯ</div><b>Подготовьте таблицу</b><p>name, sku, marketplace, price, qty, cost, commission, logistics, ads, other</p></div>
+    <div class="card"><div class="eyebrow">02 · ФОРМАТ</div><b>Числа без валюты</b><p>Например: 1990; 20; 650; 15; 90; 2500; 0</p></div>
+    <div class="card"><div class="eyebrow">03 · ПРОВЕРКА</div><b>Сверьте результат</b><p>После импорта проверьте названия колонок и финансовые показатели.</p></div>
+   </div>
+   <div class="formactions"><button class="secondary" onclick="downloadTemplate()">Скачать шаблон CSV</button><span class="sub" id="importStatus">Ваши данные не отправляются на сервер.</span></div>
+  </div>
+ </section>
+</main></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='marketradar_products_v1';
+const demo=[
+ {id:1,name:'Органайзер для кухни',sku:'ORG-204',marketplace:'Wildberries',price:1290,qty:42,cost:420,commission:15,logistics:75,ads:3200,other:450},
+ {id:2,name:'Настольная лампа LED',sku:'LMP-018',marketplace:'Ozon',price:2490,qty:18,cost:1150,commission:14,logistics:110,ads:1800,other:300},
+ {id:3,name:'Набор контейнеров',sku:'CNT-550',marketplace:'Wildberries',price:890,qty:65,cost:310,commission:15,logistics:68,ads:5200,other:0},
+ {id:4,name:'Термокружка стальная',sku:'THM-101',marketplace:'Ozon',price:1590,qty:25,cost:590,commission:16,logistics:95,ads:6400,other:250},
+ {id:5,name:'Подставка для ноутбука',sku:'STD-330',marketplace:'Wildberries',price:2190,qty:12,cost:970,commission:15,logistics:125,ads:900,other:100}
+];
+let products=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return Array.isArray(x)?x:demo.map(x=>({...x}));}catch(e){return demo.map(x=>({...x}));}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(products));}
+function money(n){return new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(n||0)}
+function num(id){return Math.max(0,Number(document.getElementById(id).value)||0)}
+function calc(p){const revenue=p.price*p.qty,commission=revenue*p.commission/100,cost=p.cost*p.qty,log=p.logistics*p.qty,expenses=cost+commission+log+p.ads+p.other,profit=revenue-expenses;return {revenue,commission,cost,log,expenses,profit,margin:revenue?profit/revenue*100:0};}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function selected(){const m=document.getElementById('marketFilter').value;return m==='all'?products:products.filter(p=>p.marketplace===m);}
+function render(){
+ const list=selected(), totals=list.reduce((a,p)=>{const c=calc(p);a.revenue+=c.revenue;a.expenses+=c.expenses;a.profit+=c.profit;a.cost+=c.cost;a.commission+=c.commission;a.log+=c.log;a.ads+=p.ads;a.other+=p.other;return a;},{revenue:0,expenses:0,profit:0,cost:0,commission:0,log:0,ads:0,other:0});
+ document.getElementById('kRevenue').textContent=money(totals.revenue);document.getElementById('kCosts').textContent=money(totals.expenses);document.getElementById('kProfit').textContent=money(totals.profit);document.getElementById('kProfit').className='value '+(totals.profit<0?'negative':'positive');document.getElementById('kMargin').textContent='Маржинальность '+(totals.revenue?(totals.profit/totals.revenue*100).toFixed(1):'0.0')+'%';document.getElementById('kCount').textContent=list.length;
+ const max=Math.max(1,...list.map(p=>Math.abs(calc(p).profit))),points=list.map((p,i)=>[35+i*(530/Math.max(1,list.length-1)),110-calc(p).profit/max*78]).filter(x=>Number.isFinite(x[0])&&Number.isFinite(x[1]));
+ let path=points.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');if(points.length===1)path+=' L '+(points[0][0]+1)+' '+points[0][1];
+ document.getElementById('profitChart').innerHTML=`<svg viewBox="0 0 600 180" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9585ff" stop-opacity=".28"/><stop offset="1" stop-color="#9585ff" stop-opacity="0"/></linearGradient></defs><path class="chartgrid" d="M20 30H585 M20 75H585 M20 120H585 M20 165H585"/><path class="chartarea" d="${path} L585 165 L20 165Z"/><path class="chartline" d="${path}"/>${points.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#4dd7c8" stroke="#111827" stroke-width="2"/>`).join('')}</svg>`;
+ const exp=[['Себестоимость',totals.cost,'#8e7dff'],['Комиссия',totals.commission,'#4dd7c8'],['Логистика',totals.log,'#f5bd5c'],['Реклама',totals.ads,'#ff7d9a'],['Прочее',totals.other,'#6e91bd']],sum=exp.reduce((a,x)=>a+x[1],0)||1;
+ document.getElementById('expenseLegend').innerHTML=exp.map(x=>`<div><div class="legendrow"><span><i class="dot" style="background:${x[2]}"></i>${x[0]}</span><b>${money(x[1])}</b></div><div class="bar"><i style="width:${Math.max(0,x[1]/sum*100)}%;background:${x[2]}"></i></div></div>`).join('');
+ const attention=list.map(p=>({...p,c:calc(p)})).sort((a,b)=>a.c.profit-b.c.profit).slice(0,4);
+ document.getElementById('attentionRows').innerHTML=attention.length?attention.map(p=>`<tr><td>${esc(p.name)}</td><td><span class="pill ${p.marketplace==='Ozon'?'oz':'wb'}">${p.marketplace}</span></td><td>${money(p.c.revenue)}</td><td class="${p.c.profit<0?'loss':'profit'}">${money(p.c.profit)}</td><td>${p.c.margin.toFixed(1)}%</td><td><span class="pill ${p.c.profit<0?'oz':'wb'}">${p.c.profit<0?'Убыток':p.c.margin<15?'Низкая маржа':'В норме'}</span></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Добавьте товары, чтобы увидеть аналитику.</td></tr>';
+ const q=(document.getElementById('searchProducts')?.value||'').toLowerCase();
+ const rows=products.filter(p=>(p.name+' '+p.sku).toLowerCase().includes(q));
+ document.getElementById('productRows').innerHTML=rows.length?rows.map(p=>{const c=calc(p);return `<tr><td><div class="product"><div class="prodicon">▦</div><div><b>${esc(p.name)}</b><div class="sub">${esc(p.sku||'Без SKU')}</div></div></div></td><td><span class="pill ${p.marketplace==='Ozon'?'oz':'wb'}">${p.marketplace}</span></td><td>${money(p.price)}</td><td>${p.qty}</td><td>${money(c.revenue)}</td><td>${money(c.expenses)}</td><td class="${c.profit<0?'loss':'profit'}">${money(c.profit)}</td><td><button class="danger" style="padding:6px 9px" onclick="removeProduct(${p.id})">Удалить</button></td></tr>`}).join(''):'<tr><td colspan="8" class="empty">Товаров пока нет.</td></tr>';
+}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=({dashboard:'Обзор бизнеса',products:'Мои товары',calculator:'Калькулятор прибыли',import:'Импорт отчёта'})[id];}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('marketFilter').addEventListener('change',render);document.getElementById('searchProducts').addEventListener('input',render);
+function formData(){return {id:Date.now(),name:document.getElementById('fName').value.trim()||'Новый товар',sku:document.getElementById('fSku').value.trim(),marketplace:document.getElementById('fMarket').value,price:num('fPrice'),qty:num('fQty'),cost:num('fCost'),commission:Math.min(100,num('fCommission')),logistics:num('fLogistics'),ads:num('fAds'),other:num('fOther')};}
+function calculate(){const p=formData(),c=calc(p);document.getElementById('calcResult').innerHTML=`<div class="carddesc">РЕЗУЛЬТАТ РАСЧЁТА · ${esc(p.name)}</div><div class="resultbig ${c.profit<0?'negative':'positive'}">${money(c.profit)}</div><div class="sub">Прибыль · Маржа ${c.margin.toFixed(1)}% · Выручка ${money(c.revenue)}</div><div class="legendrow" style="margin-top:14px"><span>Себестоимость</span><b>${money(c.cost)}</b></div><div class="legendrow"><span>Комиссия</span><b>${money(c.commission)}</b></div><div class="legendrow"><span>Логистика</span><b>${money(c.log)}</b></div><div class="legendrow"><span>Реклама и прочее</span><b>${money(p.ads+p.other)}</b></div>`;return p;}
+function saveProduct(){const p=calculate();if(!p.price||!p.qty){toast('Укажите цену и количество больше нуля');return;}products.push(p);persist();render();toast('Товар добавлен в каталог');showPage('products');}
+function resetForm(){['fName','fSku'].forEach(id=>document.getElementById(id).value='');['fPrice','fQty','fCost','fCommission','fLogistics','fAds','fOther'].forEach(id=>document.getElementById(id).value=0);document.getElementById('calcResult').innerHTML='<div class="carddesc">РЕЗУЛЬТАТ РАСЧЁТА</div><div class="resultbig">—</div><div class="sub">Заполните поля и нажмите «Рассчитать прибыль».</div>';}
+function removeProduct(id){if(confirm('Удалить товар из каталога?')){products=products.filter(p=>p.id!==id);persist();render();toast('Товар удалён');}}
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600);}
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"';}
+function exportCSV(){const keys=['name','sku','marketplace','price','qty','cost','commission','logistics','ads','other'];const csv=[keys.join(';'),...products.map(p=>keys.map(k=>csvCell(p[k])).join(';'))].join('\n');downloadBlob('\ufeff'+csv,'marketradar-products.csv','text/csv;charset=utf-8');}
+function downloadTemplate(){const s='name;sku;marketplace;price;qty;cost;commission;logistics;ads;other\nПример товара;SKU-001;Wildberries;1990;20;650;15;90;2500;0';downloadBlob('\ufeff'+s,'marketradar-template.csv','text/csv;charset=utf-8');}
+function downloadBlob(data,name,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+document.getElementById('csvFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;const txt=(await file.text()).replace(/^\uFEFF/,'');const lines=txt.split(/\r?\n/).filter(x=>x.trim());if(lines.length<2){toast('В CSV нет строк с данными');return;}const delim=(lines[0].match(/;/g)||[]).length>(lines[0].match(/,/g)||[]).length?';':',';const parse=line=>{const out=[];let cur='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'&&line[i+1]==='"'&&q){cur+='"';i++;}else if(ch==='"')q=!q;else if(ch===delim&&!q){out.push(cur);cur='';}else cur+=ch;}out.push(cur);return out;};const headers=parse(lines[0]).map(x=>x.trim().toLowerCase());let added=0;for(const line of lines.slice(1)){const vals=parse(line),o={};headers.forEach((h,i)=>o[h]=(vals[i]||'').trim());const p={id:Date.now()+added,name:o.name||o.product||'Импортированный товар',sku:o.sku||o.article||'',marketplace:/ozon/i.test(o.marketplace||'')?'Ozon':'Wildberries',price:Number((o.price||'0').replace(',','.')),qty:Number((o.qty||o.quantity||'0').replace(',','.')),cost:Number((o.cost||'0').replace(',','.')),commission:Number((o.commission||'0').replace(',','.')),logistics:Number((o.logistics||'0').replace(',','.')),ads:Number((o.ads||'0').replace(',','.')),other:Number((o.other||'0').replace(',','.'))};if(p.price>=0&&p.qty>=0){products.push(p);added++;}}persist();render();document.getElementById('importStatus').textContent=`Импортировано строк: ${added}. Проверьте данные в каталоге.`;toast(`Импортировано товаров: ${added}`);e.target.value='';});
+render();
+</script>
+</body></html>
